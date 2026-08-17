@@ -217,7 +217,7 @@ func (s *Store) ListNotifications() []Notification {
 func (s *Store) ListNotificationsByBooking(bookingID string) []Notification {
 	s.mu.RLock()
 	defer s.mu.RUnlock()
-	out := s.notifications[:0]
+	out := make([]Notification, 0, len(s.notifications))
 	for _, n := range s.notifications {
 		if n.BookingID == bookingID {
 			out = append(out, n)
